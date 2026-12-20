@@ -496,6 +496,58 @@ def verify_all():
                 dq.append(nxt)
     assert len(derived) == 120
 
+    # Verify t^3 = u^5 = (tu)^2 = -1
+    def q_pow(q, n):
+        r = q_id
+        for _ in range(n):
+            r = q_mul(r, q)
+        return r
+    assert q_pow(q_t, 3) == q_neg
+    assert q_pow(q_u, 5) == q_neg
+    assert q_pow(q_mul(q_t, q_u), 2) == q_neg
+
+    # Verify exact Z[phi] Gram matrix == 120 * I_9 for symmetric-power characters of 2I
+    cls_2i = [
+        ((2, 0), 1), ((-2, 0), 1), ((-1, 0), 20), ((0, 0), 30),
+        ((-1, 1), 12), ((0, -1), 12), ((1, 0), 20), ((0, 1), 12), ((1, -1), 12),
+    ]
+    def zp_gal(a):
+        return (a[0] + a[1], -a[1])
+    def sym_seq(x):
+        s = [(1, 0), x]
+        for _ in range(4):
+            s.append(zp_sub(zp_mul(x, s[-1]), s[-2]))
+        return s
+    chars_2i = [[sym_seq(tr)[k] for tr, _ in cls_2i] for k in range(6)]
+    chars_2i.append([sym_seq(zp_gal(tr))[1] for tr, _ in cls_2i])
+    chars_2i.append([sym_seq(zp_gal(tr))[2] for tr, _ in cls_2i])
+    chars_2i.append([zp_mul(tr, zp_gal(tr)) for tr, _ in cls_2i])
+    for i in range(9):
+        for j in range(9):
+            acc = (0, 0)
+            for k, (_, cnt) in enumerate(cls_2i):
+                acc = zp_add(acc, zp_mul((cnt, 0), zp_mul(chars_2i[i][k], chars_2i[j][k])))
+            assert acc == ((120, 0) if i == j else (0, 0))
+
+    # Verify Phi_5 maps 2I bijectively onto SL_2(F_5)
+    I5 = (1, 0, 0, 1)
+    Pi5 = (2, 0, 0, 3)
+    Pj5 = (0, 4, 1, 0)
+    Pk5 = mat2_mul(Pi5, Pj5, 5)
+    basis5 = (I5, Pi5, Pj5, Pk5)
+    def map_q5(q):
+        out = [0, 0, 0, 0]
+        for r in range(4):
+            coef = (q[r][0] + q[r][1] * 3) % 5
+            for idx in range(4):
+                out[idx] = (out[idx] + coef * basis5[r][idx]) % 5
+        return tuple((v * 3) % 5 for v in out)
+    assert map_q5(q_t) == (4, 1, 2, 2)
+    assert map_q5(q_u) == (1, 2, 3, 2)
+    imgs5 = [map_q5(q) for q in two_I_list]
+    assert len(set(imgs5)) == 120
+    assert all((M[0] * M[3] - M[1] * M[2]) % 5 == 1 for M in imgs5)
+
     # Verify explicit SL_2(R_e) embeddings for p = 7 (d=4, R_1 = F_49), p = 11 (d=2, R_1 = F_11 and R_2 = Z/121Z),
     # p = 13 (d=4), p = 19 (d=2), p = 29 (d=2), p = 31 (d=2)
     sl25_checks = []

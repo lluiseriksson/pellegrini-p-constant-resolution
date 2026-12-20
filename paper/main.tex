@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=1.6cm]{geometry}
+\usepackage[margin=1.55cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -58,33 +58,37 @@ that $p \neq 2$ and the Sylow $p$-subgroups of $G$ are homocyclic, and
 Conjecture~2 asserts that if $G$ is perfect then $p = 3$, $c_\chi = \pm 2$, and
 the Sylow $3$-subgroups of $G$ are isomorphic to $C_3 \times C_3$.
 
-We prove analytically and unconditionally that both assertions of Conjecture~1
-are false in every characteristic, and we construct infinite families of
-non-homocyclic perfect counterexamples to the literal statement of Conjecture~2
-(while noting that Pellegrini's own $\F_{11}^2 \rtimes \SL_2(5)$ example
-already violates it). Specifically, we prove: (i) the Frobenius group
+We prove analytically and unconditionally that Conjecture~1 fails both in its
+exclusion of $p = 2$ and in its homocyclicity assertion (which fails for every
+prime $p$), and we prove analytically the existence of infinite families of
+non-homocyclic perfect counterexamples to the literal statement of Conjecture~2.
+Specifically, we prove: (i) the Frobenius group
 $G_1 = \F_{64} \rtimes (C_7 \rtimes C_9)$ of order $4{,}032$ has $p = 2$ and six
 irreducible $2$-constant characters with $c_\chi = +3$, and $4{,}032$ is the
 exact minimum order among all finite groups with an irreducible $2$-constant
 character $\chi$ satisfying $2 \mid |\ker\chi|$ and $|c_\chi| > 1$; (ii) for
-every prime $p$ (both $p = 2$ and $p$ odd) and every integer tuple
-$e_1 \ge \cdots \ge e_r \ge 1$, there is a Frobenius group with abelian Sylow
-$p$-subgroup $\prod_{i=1}^r (C_{p^{e_i}})^{d_p}$ (non-homocyclic whenever
-$e_1 > e_r$) and $|c_\chi| > 1$, with minimal odd-prime non-homocyclic example
-$G_2 = (C_9^2 \times C_3^2) \rtimes Q_8$ of order $5{,}832$ at $p = 3$ and
-minimal $p = 2$ non-homocyclic example of order $16{,}515{,}072$; (iii) non-abelian
-Sylow $p$-subgroups occur both for $p = 2$ (a special $2$-group of order
-$2^{12}$ giving $|G_3| = 258{,}048$, $c_\chi = +3$) and for every prime
-$p \equiv 1 \pmod{21}$ (a class-$2$, exponent-$p$ group of order $p^6$ giving
-order $63p^6$, $c_\chi = +3$); and (iv) via an explicit Hurwitz-icosian
-embedding $2I \hookrightarrow \SL_2(R_e)$, perfect Frobenius groups exist for
-every prime $p \ge 7$ and every tuple $e_1 \ge \cdots \ge e_r \ge 1$ with
-$c_\chi \in \{2,3,4,5,6\}$. Separately, finite instances, Hensel/Graeffe lifts
-for $e \le 5$, explicit matrix embeddings, and core algebraic identities are
-verified by exact zero-float Python scripts, a high-precision 50-digit
-\texttt{mpmath} numerical cross-check of character orthogonality, and a
-Pure-\texttt{Init} Lean~4.36.0 formalization checked with
-\texttt{leanchecker} (fresh check).
+every integer tuple $e_1 \ge \cdots \ge e_r \ge 1$, Frobenius groups exist with
+abelian Sylow $p$-subgroup $\prod_{i=1}^r (C_{p^{e_i}})^2$ (for every odd
+prime $p$, $c_\chi = +2$) and $\prod_{i=1}^r (C_{2^{e_i}})^6$ (for $p = 2$,
+$c_\chi = +3$), which are non-homocyclic whenever $e_1 > e_r$; among all finite
+groups admitting an irreducible $p$-constant character $\chi$ with
+$p \mid |\ker\chi|$, $|c_\chi| > 1$, and an \emph{abelian} non-homocyclic
+Sylow $p$-subgroup, the exact minimum orders are $5{,}832$ for odd $p$ (attained
+by $G_2 = (C_9^2 \times C_3^2) \rtimes Q_8$ at $p = 3$) and $16{,}515{,}072$ for
+$p = 2$ (attained by $(C_4^6 \times C_2^6) \rtimes (C_7 \rtimes C_9)$);
+(iii) non-abelian (hence non-homocyclic) Sylow $p$-subgroups occur both for
+$p = 2$ (a special $2$-group of order $2^{12}$ giving $|G_3| = 258{,}048$,
+$c_\chi = +3$) and for every prime $p \equiv 1 \pmod{21}$ (a class-$2$,
+exponent-$p$ group of order $p^6$ giving order $63p^6$, $c_\chi = +3$); and
+(iv) via an explicit Hurwitz-icosian embedding $2I \hookrightarrow \SL_2(R_e)$,
+perfect Frobenius groups with Sylow $p$-subgroup
+$\prod_{i=1}^r (C_{p^{e_i}})^{d_p}$ ($d_p = 2$ if $p \equiv \pm 1 \pmod{5}$ and
+$d_p = 4$ if $p \equiv \pm 2 \pmod{5}$) exist for every prime $p \ge 7$ and
+every tuple $e_1 \ge \cdots \ge e_r \ge 1$ with $c_\chi \in \{2,3,4,5,6\}$.
+Separately, accompanying repository artifacts cross-check finite instances,
+Hensel/Graeffe lifts for $e \le 5$, matrix embeddings, high-precision 50-digit
+\texttt{mpmath} character orthogonality, and core algebraic and finite
+identities in Pure-\texttt{Init} Lean~4.36.0.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -97,14 +101,14 @@ is called \emph{$p$-constant} if it takes a constant value $c_\chi \in \C$ on
 the set of all $p$-singular elements of $G$. Characters of $p$-defect zero are
 precisely the $p$-constant characters with $c_\chi = 0$.
 
-In~\cite{Pel2017} (Section~4 of \texttt{arXiv:1606.01888}), Pellegrini
+In Section~4 of~\cite{Pel2017} (\texttt{arXiv:1606.01888}), Pellegrini
 classified the irreducible $p$-constant characters of finite reflection groups,
 nilpotent groups, and complete monomial groups, and noted that all $p$-constant
 characters of nonzero $p$-defect in finite reflection groups satisfy
-$c_\chi = \pm 1$. Focusing on the stronger condition $|c_\chi| > 1$, he verified
-the following two conjectures computationally for groups of order below $1{,}250$
-(using GAP \texttt{SmallGroups}) and perfect groups of order below $15{,}360$
-(using \texttt{AtlasRep~1.5.0}).
+$c_\chi = \pm 1$. Focusing on the stronger condition $|c_\chi| > 1$, he stated
+the following two conjectures and reported computational checks for groups of
+order below $1{,}250$ (using GAP \texttt{SmallGroups}) and perfect groups of
+order below $15{,}360$ (using \texttt{AtlasRep~1.5.0}).
 
 \begin{conjecture}[Pellegrini~\cite{Pel2017}, label \texttt{conj1}]\label{conj:1}
 Let $G$ be a finite group which admits an irreducible $p$-constant character
@@ -135,9 +139,9 @@ $c_\chi = +2$.
 In this paper we completely disprove both parts of Conjecture~\ref{conj:1} and
 construct infinite non-homocyclic families disproving the literal statement of
 Conjecture~\ref{conj:2}. All four theorems below are proved analytically and
-unconditionally using elementary group and ring theory (Sylow's theorems,
-Frattini's argument, the Schur-Zassenhaus theorem, Maschke's theorem, and
-Hensel's lemma).
+unconditionally from elementary group and ring theory (Sylow's theorems,
+Frattini's argument, the Schur-Zassenhaus theorem, Maschke's theorem,
+Clifford's theorem~\cite{Isa1976}, and Hensel's lemma).
 
 \begin{theorem}[Characteristic $2$ and exact minimality]\label{thm:A}
 Let $H = \langle a, b \mid a^7 = b^9 = 1,\, bab^{-1} = a^4 \rangle \cong C_7 \rtimes C_9$,
@@ -153,7 +157,7 @@ an irreducible $2$-constant character $\chi$ with $2 \mid |\ker\chi|$ and
 $|c_\chi| > 1$.
 \end{theorem}
 
-\begin{theorem}[Non-homocyclic abelian Sylow $p$-subgroups for every prime $p$]\label{thm:B}
+\begin{theorem}[Non-homocyclic abelian Sylow $p$-subgroups and restricted minima]\label{thm:B}
 Let $p$ be any prime and let $e_1 \ge e_2 \ge \cdots \ge e_r \ge 1$ be any
 sequence of positive integers.
 \begin{enumerate}
@@ -169,7 +173,13 @@ Then $H = C_7 \rtimes C_9$ acts fixed-point-freely on
 $K = \prod_{i=1}^r R_{e_i}$, and $K \rtimes H$ admits six irreducible
 $2$-constant characters of degree $3$ with $c_\chi = +3$. Whenever $e_1 > e_r$,
 the Sylow $2$-subgroup $K$ is abelian and non-homocyclic. For $(e_1, e_2) = (2, 1)$,
-this yields a group of order $2^{18} \cdot 63 = 16{,}515{,}072$.
+this yields $(C_4^6 \times C_2^6) \rtimes H$ of order
+$2^{18} \cdot 63 = 16{,}515{,}072$.
+\item[(c)] Among all finite groups $G$ admitting an irreducible $p$-constant
+character $\chi$ with $p \mid |\ker\chi|$, $|c_\chi| > 1$, and an
+\emph{abelian} non-homocyclic Sylow $p$-subgroup, the exact minimum order is
+$5{,}832$ for odd $p$ (attained by $G_2$ at $p = 3$) and $16{,}515{,}072$ for
+$p = 2$ (attained by $(C_4^6 \times C_2^6) \rtimes H$).
 \end{enumerate}
 \end{theorem}
 
@@ -184,7 +194,10 @@ $Z(P) = [P, P] = \Phi(P) = \{0\} \times \F_{64} \cong C_2^6$ and exponent $4$.
 The automorphisms $a(x, u) = (\zeta x, \zeta^5 u)$ and
 $b(x, u) = (\beta x^4, \beta^5 u^4)$ generate a fixed-point-free action of
 $H = C_7 \rtimes C_9$ on $P$. Thus $G_3 = P \rtimes H$ of order $258{,}048$
-admits six irreducible $2$-constant characters with $c_\chi = +3$.
+admits six irreducible $2$-constant characters with $c_\chi = +3$. (Note that
+$258{,}048 < 16{,}515{,}072$, so $G_3$ is a smaller non-homocyclic $p = 2$
+counterexample than Theorem~\ref{thm:B}(b) because its Sylow $2$-subgroup is
+non-abelian.)
 \item[(b)] For every prime $p \equiv 1 \pmod{21}$ (infinitely many by
 Dirichlet's theorem; smallest $p = 43$), equip
 $P_p = \F_p^3 \times \bigwedge^2 \F_p^3$ with
@@ -212,38 +225,41 @@ $e_1 > e_r$), and it admits irreducible $p$-constant characters with
 $c_\chi = \chi(1) \in \{2, 3, 4, 5, 6\}$.
 \end{theorem}
 
-\begin{remark}[Attribution on Conjecture~\ref{conj:2}]
-In Section~4 of~\cite{Pel2017} (\texttt{arXiv:1606.01888}), Pellegrini
-himself displays the example $\F_{11}^2 \rtimes \SL_2(5)$ of order $14{,}520$
-(with $p = 11$, Sylow $11$-subgroup $C_{11}^2$, and $c_\chi \in \{2,3,4,5,6\}$)
-immediately before stating Conjecture~\ref{conj:2}. It appears likely that
-``perfect'' in Conjecture~\ref{conj:2} was intended to read ``simple'' (see
-Section~\ref{sec:conclusion}). Theorem~\ref{thm:D} goes strictly further by
-showing that perfect counterexamples exist for every prime $p \ge 7$ and every
-exponent partition, including non-homocyclic Sylow $p$-subgroups.
+\begin{remark}[Note on the statement and search bound of Conjecture~\ref{conj:2}]
+Section~4 of~\cite{Pel2017} (\texttt{arXiv:1606.01888}) displays the perfect
+Frobenius group $\F_{11}^2 \rtimes \SL_2(5)$ of order $14{,}520 < 15{,}360$
+(with $p = 11$ and $c_\chi \in \{2,3,4,5,6\}$) directly before stating
+Conjecture~\ref{conj:2} and reporting a check on perfect groups of order below
+$15{,}360$ in \texttt{AtlasRep~1.5.0}. We do not resolve the reason for that
+discrepancy in the preprint (for instance, whether the database check excluded
+non-quasisimple groups or assumed a different hypothesis). Theorem~\ref{thm:D}
+refutes the literal statement of Conjecture~\ref{conj:2} for every prime
+$p \ge 7$ and every sequence $e_1 \ge \cdots \ge e_r \ge 1$ (with factor
+multiplicities $d_p \in \{2, 4\}$), including non-homocyclic Sylow $p$-subgroups
+whenever $e_1 > e_r$.
 \end{remark}
 
 Table~\ref{tab:summary} summarizes the smallest concrete counterexamples
 established in Theorems~\ref{thm:A} through~\ref{thm:D}, and
-Figure~\ref{fig:orders} compares their orders against the computational search
-bounds reported in~\cite{Pel2017}.
+Figure~\ref{fig:orders} compares their orders against the search bounds
+reported in~\cite{Pel2017}.
 
 \begin{table}[!htbp]
 \centering
 \caption{Key counterexamples to Pellegrini's Conjectures~\ref{conj:1}
-and~\ref{conj:2}. All values match \texttt{certs/manifest.json} exactly.}
+and~\ref{conj:2}. All orders are exact.}
 \label{tab:summary}
 \small
 \begin{tabular}{@{}lcccccl@{}}
 \toprule
 Group $G = K \rtimes H$ & $p$ & $|K|$ & $|H|$ & $|G|$ & $c_\chi$ & Sylow $p$-subgroup \\
 \midrule
-$G_1 = \F_{64} \rtimes (C_7 \rtimes C_9)$ & $2$ & $64$ & $63$ & $4{,}032$ & $+3$ & $C_2^6$ (min.\ $p=2$) \\
-$G_2 = (C_9^2 \times C_3^2) \rtimes Q_8$ & $3$ & $729$ & $8$ & $5{,}832$ & $+2$ & Non-homocyclic abelian \\
+$G_1 = \F_{64} \rtimes (C_7 \rtimes C_9)$ & $2$ & $64$ & $63$ & $4{,}032$ & $+3$ & $C_2^6$ (min.\ $p=2$, $2 \mid |\ker\chi|$) \\
+$G_2 = (C_9^2 \times C_3^2) \rtimes Q_8$ & $3$ & $729$ & $8$ & $5{,}832$ & $+2$ & Min.\ abelian non-hom., odd $p$ \\
 $G_3 = P_{4096} \rtimes (C_7 \rtimes C_9)$ & $2$ & $4{,}096$ & $63$ & $258{,}048$ & $+3$ & Non-abelian special \\
 $\F_{11}^2 \rtimes \SL_2(5)$ (perfect) & $11$ & $121$ & $120$ & $14{,}520$ & $2, 3, 4, 5, 6$ & $C_{11}^2$ (\cite{Pel2017}) \\
 $\F_7^4 \rtimes \SL_2(5)$ (perfect) & $7$ & $2{,}401$ & $120$ & $288{,}120$ & $2, 3, 4, 5, 6$ & $C_7^4$ \\
-$(C_4^6 \times C_2^6) \rtimes (C_7 \rtimes C_9)$ & $2$ & $2^{18}$ & $63$ & $16{,}515{,}072$ & $+3$ & Non-homocyclic abelian \\
+$(C_4^6 \times C_2^6) \rtimes (C_7 \rtimes C_9)$ & $2$ & $2^{18}$ & $63$ & $16{,}515{,}072$ & $+3$ & Min.\ abelian non-hom., $p=2$ \\
 $(C_{121}^2 \times C_{11}^2) \rtimes \SL_2(5)$ & $11$ & $11^6$ & $120$ & $212{,}587{,}320$ & $2, 3, 4, 5, 6$ & Perfect, non-homocyclic \\
 $P_{43} \rtimes (C_7 \rtimes C_9)$ & $43$ & $43^6$ & $63$ & $398{,}245{,}872{,}087$ & $+3$ & Non-abelian, exp.\ $43$ \\
 \bottomrule
@@ -254,18 +270,18 @@ $P_{43} \rtimes (C_7 \rtimes C_9)$ & $43$ & $43^6$ & $63$ & $398{,}245{,}872{,}0
 \centering
 \includegraphics[width=0.76\textwidth]{figures/counterexample_orders.png}
 \caption{Orders of representative counterexamples from Table~\ref{tab:summary}
-plotted on a logarithmic scale against Pellegrini's GAP scan threshold
-($1{,}250$, dashed) and \texttt{AtlasRep} perfect-group threshold ($15{,}360$,
-dotted).}
+plotted on a logarithmic scale against the GAP scan threshold ($1{,}250$,
+dashed) and \texttt{AtlasRep} threshold ($15{,}360$, dotted) reported
+in~\cite{Pel2017}.}
 \label{fig:orders}
 \end{figure}
 
 \section{Frobenius Criterion and Minimality in Characteristic \texorpdfstring{$2$}{2}}\label{sec:char2}
 
-We first establish the exact correspondence between $p$-constant characters
-with $p \mid |\ker\chi|$ and fixed-point-free actions on Sylow $p$-subgroups.
+We first record a forward Frobenius criterion together with a partial converse
+for $p$-constant characters satisfying $p \mid |\ker\chi|$.
 
-\begin{lemma}[Frobenius criterion and converse]\label{lem:frob}
+\begin{lemma}[Frobenius criterion and partial converse]\label{lem:frob}
 Let $G$ be a finite group and $p$ a prime dividing $|G|$.
 \begin{enumerate}
 \item[(i)] Suppose $G = K \rtimes H$ where $K$ is a nontrivial $p$-group, $H$
@@ -302,8 +318,8 @@ for every $g \in K$, and in particular for every $p$-singular $g \in G$. If $H$
 is non-abelian, then $\sum_{\psi \in \Irr(H)} \psi(1)^2 = |H| > |H/H'|$, so
 some $\psi \in \Irr(H)$ has $\psi(1) > 1$.
 
-For (ii), since $p \mid |N|$, the subgroup $N$ contains an element $x$ of order
-$p$, which is $p$-singular; hence $c_\chi = \chi(x) = \chi(1)$. Let
+For (ii), since $p \mid |N|$, Cauchy's theorem yields an element $x \in N$ of
+order $p$, which is $p$-singular; hence $c_\chi = \chi(x) = \chi(1)$. Let
 $\rho: G \to \GL_d(\C)$ afford $\chi$ (with $d = \chi(1)$). For any
 $p$-singular $g \in G$, the matrix $\rho(g)$ has finite order and is therefore
 diagonalizable with eigenvalues $\lambda_1, \dots, \lambda_d$ that are roots
@@ -325,23 +341,38 @@ $\gcd(|h|, |x|) = 1$ would imply $|hx| = |h|\cdot|x|$ is divisible by $p$, so
 $hx \in N$ and hence $h = (hx)x^{-1} \in N \cap L = L_0$, a contradiction.
 \end{proof}
 
-Next we prove two elementary fixed-point obstructions in characteristic $2$.
+Next we record the exact fixed-point-lifting lemma (via the commutator map
+$\delta_h$) and two elementary fixed-point obstructions in characteristic $2$.
 
-\begin{lemma}[Characteristic-$2$ fixed-point obstructions]\label{lem:char2obs}
+\begin{lemma}[Fixed-point lifting and characteristic-$2$ obstructions]\label{lem:char2obs}
 \leavevmode
 \begin{enumerate}
-\item[(a)] Let $q < r$ be odd primes with $q \mid (r - 1)$, and let
+\item[(a)] Let $h$ be a fixed-point-free automorphism of a finite group $A$
+(so $C_A(h) = \{1\}$), and let $D \trianglelefteq A$ be an $h$-invariant
+normal subgroup. Then the induced automorphism on $A/D$ is also
+fixed-point-free: $C_{A/D}(h) = \{1\}$.
+\item[(b)] Let $q < r$ be odd primes with $q \mid (r - 1)$, and let
 $K = \langle a, b \mid a^r = b^q = 1,\, bab^{-1} = a^s \rangle \cong C_r \rtimes C_q$
 be the non-abelian semidirect product (so $s$ has exact order $q$ modulo $r$).
 If $W$ is a finite-dimensional $\F_2[K]$-module on which $a$ acts nontrivially,
 then $C_W(b) \neq \{0\}$.
-\item[(b)] Let $q$ be an odd prime and $E = C_q \times C_q$. Then $E$ cannot
+\item[(c)] Let $q$ be an odd prime and $E = C_q \times C_q$. Then $E$ cannot
 act fixed-point-freely on any nontrivial finite $2$-group $P$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-For (a), pass to $\overline{W} = W \otimes_{\F_2} \overline{\F}_2$. Because
+For (a), define $\delta_h : A \to A$ by $\delta_h(x) = x^{-1} h(x)$. If
+$\delta_h(x) = \delta_h(y)$, then $x^{-1} h(x) = y^{-1} h(y)$, whence
+$h(xy^{-1}) = xy^{-1}$ and therefore $x = y$ because $C_A(h) = \{1\}$. Thus
+$\delta_h$ is injective on the finite set $A$, and its restriction to the
+$h$-invariant subgroup $D$ is an injective map $D \to D$, hence surjective.
+Now suppose $h$ fixes a coset $xD \in A/D$, so $h(x) \in xD$, which means
+$\delta_h(x) \in D$. By surjectivity of $\delta_h|_D$, there exists $d \in D$
+with $\delta_h(d) = \delta_h(x)$. Injectivity of $\delta_h$ gives $x = d \in D$,
+so $xD = D$.
+
+For (b), pass to $\overline{W} = W \otimes_{\F_2} \overline{\F}_2$. Because
 $a$ has odd order $r$ and acts nontrivially on $W$, the operator $a$ is
 diagonalizable over $\overline{\F}_2$ and possesses a nonzero eigenvector
 $v \in \overline{W}$ with eigenvalue $\lambda \neq 1$. Since $r$ is prime,
@@ -358,19 +389,12 @@ eigenvalues, so they are linearly independent. Therefore
 $w = \sum_{j=0}^{q-1} b^j v \in \overline{W}$ is nonzero and satisfies $bw = w$
 since $b^q = 1$. Hence $\dim_{\F_2} C_W(b) = \dim_{\overline{\F}_2} \ker(b - 1) \ge 1$.
 
-For (b), note first the following general fact: if an element $h$ of odd order
-acts on a finite $2$-group $P$ with $C_P(h) = \{1\}$, then $C_{P/\Phi(P)}(h) = \{0\}$.
-Indeed, if $h$ fixes a coset $x\Phi(P)$, then every $\langle h \rangle$-orbit
-on $x\Phi(P)$ has odd size dividing $|h|$, whereas $|x\Phi(P)| = |\Phi(P)|$ is
-a power of $2$; hence some orbit has size $1$, giving a fixed point
-$y \in x\Phi(P)$, so $y = 1$ and $x\Phi(P) = \Phi(P)$.
-
-Now suppose $E = C_q \times C_q$ acts on a nontrivial finite $2$-group $P$ with
-$C_P(h) = \{1\}$ for all $h \in E \setminus \{1\}$, and set
-$V = P/\Phi(P) \neq \{0\}$. Then $C_V(h) = \{0\}$ for all
-$h \in E \setminus \{1\}$. By Maschke's theorem (since $\gcd(|E|, 2) = 1$),
-$V$ contains a nonzero irreducible $\F_2[E]$-submodule $W$. Let
-$A = \F_2[E]/\mathrm{Ann}_{\F_2[E]}(W)$ be the image of $\F_2[E]$ in
+For (c), suppose $E = C_q \times C_q$ acts on a nontrivial finite $2$-group $P$
+with $C_P(h) = \{1\}$ for all $h \in E \setminus \{1\}$, and set
+$V = P/\Phi(P) \neq \{0\}$. Applying (a) with $A = P$ and $D = \Phi(P)$ gives
+$C_V(h) = \{0\}$ for all $h \in E \setminus \{1\}$. By Maschke's theorem (since
+$\gcd(|E|, 2) = 1$), $V$ contains a nonzero irreducible $\F_2[E]$-submodule $W$.
+Let $A = \F_2[E]/\mathrm{Ann}_{\F_2[E]}(W)$ be the image of $\F_2[E]$ in
 $\End_{\F_2}(W)$. Because $E$ is abelian, $A$ is a finite commutative ring
 acting faithfully and irreducibly on $W$. For every nonzero $\alpha \in A$,
 both $\ker(\alpha)$ and $\mathrm{im}(\alpha)$ are $\F_2[E]$-submodules of $W$,
@@ -387,15 +411,15 @@ contradicting $C_V(h) = \{0\}$.
 \emph{Step 1: Construction and verification of $G_1$.}
 The polynomial $f_1(x) = x^6 + x + 1 \in \F_2[x]$ has no irreducible factor of
 degree $1$, $2$, or $3$: it has no root in $\F_2$ ($f_1(0) = f_1(1) = 1$); the
-unique irreducible quadratic $x^2 + x + 1$ satisfies
-$x^6 + x + 1 \equiv x + 1 \pmod{x^2 + x + 1}$ (since $x^3 \equiv 1$); and the
-two irreducible cubics $x^3 + x + 1$ and $x^3 + x^2 + 1$ satisfy
-$(x^3 + x + 1)^2 = x^6 + x^2 + 1 \neq f_1$,
-$(x^3 + x^2 + 1)^2 = x^6 + x^4 + 1 \neq f_1$, and
-$(x^3 + x + 1)(x^3 + x^2 + 1) = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1 \neq f_1$.
-Thus $\F_{64} = \F_2[x]/(f_1(x))$ is a field. Encoding polynomials
-$\sum c_k x^k$ as integers $\sum c_k 2^k$, the modulus is $67$, $\beta = x$
-corresponds to $2$, $\zeta = \beta^9$ corresponds to $24$, and
+unique irreducible quadratic $x^2 + x + 1$ satisfies $x^3 \equiv 1$ and hence
+$x^6 + x + 1 \equiv 1 + x + 1 = x \pmod{x^2 + x + 1}$ (nonzero); and the two
+irreducible cubics $x^3 + x + 1$ and $x^3 + x^2 + 1$ leave nonzero remainders
+$x^2 + x + 1$ and $x^2 + 1$, respectively (equivalently, their pairwise
+products $(x^3 + x + 1)^2 = x^6 + x^2 + 1$, $(x^3 + x^2 + 1)^2 = x^6 + x^4 + 1$,
+and $(x^3 + x + 1)(x^3 + x^2 + 1) = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1$ all
+differ from $f_1$). Thus $\F_{64} = \F_2[x]/(f_1(x))$ is a field. Encoding
+polynomials $\sum c_k x^k$ as integers $\sum c_k 2^k$, the modulus is $67$,
+$\beta = x$ corresponds to $2$, $\zeta = \beta^9$ corresponds to $24$, and
 $\omega = \beta^{21}$ corresponds to $59$. Since $63 = 3^2 \cdot 7$, the
 conditions $\beta^{63} = 1$, $\beta^{21} = \omega \neq 1$, and
 $\beta^9 = \zeta \neq 1$ prove that $\beta$, $\zeta$, and $\omega$ have exact
@@ -437,32 +461,34 @@ For the characters of $H$, observe that $bab^{-1}a^{-1} = a^3$ generates
 $\langle a \rangle \cong C_7$, while $H/\langle a \rangle \cong C_9$ is
 abelian; hence $H' = \langle a \rangle$ and $H$ has exactly $9$ linear
 characters. The abelian normal subgroup $A = \langle a, b^3 \rangle \cong C_{21}$
-has index $3$ in $H$, so by Clifford's theorem every nonlinear
-$\psi \in \Irr(H)$ has degree dividing $3$, hence $\psi(1) = 3$. From
-$63 - 9 = 54 = 6 \cdot 3^2$, $H$ has exactly $6$ irreducible characters of
-degree $3$. By Lemma~\ref{lem:frob}(i), each inflates to an irreducible
-$2$-constant character of $G_1 = \F_{64} \rtimes H$ (order
+has index $3$ in $H$; by Clifford's theorem~\cite{Isa1976}, every irreducible
+character of $H$ restricts to an orbit of linear characters of $A$ of size $1$
+(which extends across the cyclic quotient $H/A \cong C_3$, yielding a linear
+character of $H$) or size $3$ (which induces irreducibly to a degree-$3$
+character of $H$). From $63 - 9 = 54 = 6 \cdot 3^2$, $H$ has exactly $6$
+irreducible characters of degree $3$. By Lemma~\ref{lem:frob}(i), each inflates
+to an irreducible $2$-constant character of $G_1 = \F_{64} \rtimes H$ (order
 $64 \cdot 63 = 4{,}032$) with $c_\chi = +3 > 1$.
 
-\emph{Step 2: Proof of exact minimality.}
+\emph{Step 2: Proof of exact minimality (for $2 \mid |\ker\chi|$).}
 Let $G$ be any finite group admitting an irreducible $2$-constant character
 $\chi$ with $2 \mid |\ker\chi|$ and $|c_\chi| > 1$. By Lemma~\ref{lem:frob}(ii),
 putting $N = \ker\chi$ and $P \in \Syl_2(N) \subseteq \Syl_2(G)$, we have
 $N_G(P) = P \rtimes L$ with $L$ of odd order, $L_0 = L \cap N \trianglelefteq L$,
 $L/L_0 \cong G/N$ non-abelian (since $\chi(1) = c_\chi > 1$), and
 $C_P(h) = \{1\}$ for all $h \in L \setminus L_0$. Put $V = P/\Phi(P) \cong \F_2^d$
-($d \ge 1$) and $K_V = C_L(V) \trianglelefteq L$. By the orbit-size fact in
-the proof of Lemma~\ref{lem:char2obs}(b), every $h \in L \setminus L_0$
-satisfies $C_V(h) = \{0\}$, which forces $K_V \le L_0$. Thus
-$\overline{L} = L/K_V$ embeds in $\GL_d(\F_2)$ as a subgroup of odd order,
+($d \ge 1$) and $K_V = C_L(V) \trianglelefteq L$. By Lemma~\ref{lem:char2obs}(a)
+with $A = P$ and $D = \Phi(P)$, every $h \in L \setminus L_0$ satisfies
+$C_V(h) = \{0\}$, which forces $K_V \le L_0$. Thus $\overline{L} = L/K_V$
+embeds in $\GL_d(\F_2)$ as a subgroup of odd order,
 $\overline{L}_0 = L_0/K_V \trianglelefteq \overline{L}$ satisfies
 $\overline{L}/\overline{L}_0 \cong L/L_0$ (non-abelian of odd order), every
 $\bar{h} \in \overline{L} \setminus \overline{L}_0$ satisfies
 $C_V(\bar{h}) = \{0\}$, and $|G| \ge |P|\cdot|L| \ge 2^d \cdot |\overline{L}|$.
 
-We first show that for any odd-order group $M$ with normal subgroup
-$M_0 \trianglelefteq M$ such that $M/M_0$ is non-abelian and every
-$h \in M \setminus M_0$ acts without nonzero fixed points on a nontrivial
+We establish a general lemma on $(M, M_0)$: for any odd-order group $M$ with
+normal subgroup $M_0 \trianglelefteq M$ such that $M/M_0$ is non-abelian and
+every $h \in M \setminus M_0$ acts without nonzero fixed points on a nontrivial
 finite-dimensional $\F_2$-vector space $V$, one must have $|M| \ge 63$ and
 $|M| \notin \{93, 105\}$; moreover, if $|M| = 63$, then $M \cong C_7 \rtimes C_9$
 and $\dim_{\F_2}(V) \ge 6$.
@@ -478,18 +504,19 @@ $|M_0| = |M|/|M/M_0| < 3$; as $|M_0|$ is odd, $M_0 = \{1\}$, so every
 non-identity element of $M$ acts without nonzero fixed points on $V$.
 If $|M| \in \{21, 39, 55, 57\}$, then $M \cong C_r \rtimes C_q$ with odd primes
 $q < r$, $q \mid (r - 1)$; picking an irreducible $\F_2[M]$-summand $W$ of $V$
-on which $C_r$ acts nontrivially, Lemma~\ref{lem:char2obs}(a) gives
+on which $C_r$ acts nontrivially, Lemma~\ref{lem:char2obs}(b) gives
 $C_W(C_q) \neq \{0\}$, a contradiction.
 If $|M| = 27$, then $|Z(M)| = 3$ and $M/Z(M) \cong C_3 \times C_3$. Pick
 $x \in M \setminus Z(M)$ and $y \in M \setminus \langle x \rangle$. If
 $\ord(x) = 3$, then $\langle x, Z(M) \rangle \cong C_3 \times C_3$. Otherwise
-$\ord(x) = 9$, $Z(M) = \langle x^3 \rangle$, and $yxy^{-1} = x^s$ with
-$s \in \{4, 7\}$. Writing $y^3 = x^{3k}$ and noting
-$1 + s + s^2 \equiv 3 \pmod{9}$ for both $s = 4$ and $s = 7$, the element
+$\ord(x) = 9$, so $\langle x \rangle$ has index $3$ (hence normal in $M$),
+$Z(M) = \langle x^3 \rangle$, and $yxy^{-1} = x^s$ with $s \in \{4, 7\}$.
+Writing $y^3 = x^{3k}$ and noting $1 + s + s^2 \equiv 3 \pmod{9}$ for both
+$s = 4$ ($21 \equiv 3$) and $s = 7$ ($57 \equiv 3$), the element
 $y' = yx^{-k} \notin \langle x \rangle$ satisfies
 $(y')^3 = y^3 x^{-k(1+s+s^2)} = 1$, so $\langle y', x^3 \rangle \cong C_3 \times C_3$.
-In either case $M$ contains $C_3 \times C_3$ acting fixed-point-freely on the
-elementary abelian $2$-group $V$, contradicting Lemma~\ref{lem:char2obs}(b).
+In either case $M$ contains $C_3 \times C_3$ acting fixed-point-freely on $V$,
+contradicting Lemma~\ref{lem:char2obs}(c).
 
 \item \emph{Case $|M| = 63$.} By Sylow's theorem, $n_7 \mid 9$ and
 $n_7 \equiv 1 \pmod{7}$, so $n_7 = 1$ and the Sylow $7$-subgroup
@@ -497,11 +524,14 @@ $\langle a \rangle \cong C_7$ is normal in $M$. Let $S_3 \in \Syl_3(M)$
 ($|S_3| = 9$, abelian). Because $\Aut(C_7) \cong C_6$ has a unique subgroup
 of order $3$ and $M/M_0$ is non-abelian, conjugation maps $S_3$ onto $C_3$ with
 kernel $K_0$ of order $3$.
-If $S_3 \cong C_3 \times C_3$, then $M = K_0 \times \langle a, b \rangle \cong C_3 \times (C_7 \rtimes C_3)$
-for any $b \in S_3 \setminus K_0$. Since $M/M_0$ is non-abelian, $|M_0| = 3$;
-because $|\Aut(C_3)| = 2$ and $|M|$ is odd, $M_0 \le Z(M) = K_0$, so
-$M_0 = K_0$. Then $\langle a, b \rangle \cong C_7 \rtimes C_3$ meets $M_0$
-trivially, contradicting Lemma~\ref{lem:char2obs}(a).
+If $S_3 \cong C_3 \times C_3$, then
+$M = K_0 \times \langle a, b \rangle \cong C_3 \times (C_7 \rtimes C_3)$ for any
+$b \in S_3 \setminus K_0$. Since $M/M_0$ is non-abelian of odd order, we have
+$|M_0| \in \{1, 3\}$. If $|M_0| = 1$, then $S_3 \cong C_3 \times C_3$ acts
+fixed-point-freely on $V$, contradicting Lemma~\ref{lem:char2obs}(c). If
+$|M_0| = 3$, then because $|\Aut(C_3)| = 2$ and $|M|$ is odd,
+$M_0 \le Z(M) = K_0$, so $M_0 = K_0$; hence $\langle a, b \rangle \cong C_7 \rtimes C_3$
+meets $M_0$ trivially, contradicting Lemma~\ref{lem:char2obs}(b).
 Thus $S_3 \cong C_9$ and $M \cong C_7 \rtimes C_9$ (with generator $b$ of
 order $9$ chosen so $bab^{-1} = a^4$, and $K_0 = Z(M) = \langle b^3 \rangle$).
 Whether $|M_0| = 1$ or $|M_0| = 3$ (in which case $M_0 = Z(M) = \langle b^3 \rangle$),
@@ -509,7 +539,7 @@ both $a$ and $b$ lie in $M \setminus M_0$, so $C_V(a) = C_V(b) = \{0\}$.
 By Maschke's theorem, choose an irreducible $\F_2[M]$-summand $W$ of $V$ on
 which $a$ acts nontrivially. Then $b^3$ must act nontrivially on $W$ (else
 $M/\langle b^3 \rangle \cong C_7 \rtimes C_3$ acts on $W$ with $a$ nontrivial,
-forcing $C_W(b) \neq \{0\}$ by Lemma~\ref{lem:char2obs}(a)). Since
+forcing $C_W(b) \neq \{0\}$ by Lemma~\ref{lem:char2obs}(b)). Since
 $A = \langle a, b^3 \rangle \cong C_{21}$ is abelian and normal in $M$, both
 $\langle a \rangle$ and $\langle b^3 \rangle$ are characteristic in $A$ (hence
 normal in $M$), so $C_W(a)$ and $C_W(b^3)$ are proper $M$-submodules of $W$,
@@ -524,7 +554,7 @@ there are at least $6$ distinct eigenvalues, so $\dim_{\F_2}(V) \ge \dim_{\F_2}(
 
 \item \emph{Case $|M| = 93 = 3 \cdot 31$.} Since $M/M_0$ is non-abelian,
 $M_0 = \{1\}$ and $M \cong C_{31} \rtimes C_3$, contradicting
-Lemma~\ref{lem:char2obs}(a).
+Lemma~\ref{lem:char2obs}(b).
 
 \item \emph{Case $|M| = 105 = 3 \cdot 5 \cdot 7$.} If both $n_5 > 1$ and
 $n_7 > 1$, then $n_5 = 21$ and $n_7 = 15$, yielding at least
@@ -536,7 +566,7 @@ subgroup of order $3$ (acting trivially on $C_5$ and nontrivially on $C_7$)
 and $M$ is non-abelian, $M \cong C_5 \times (C_7 \rtimes C_3)$. Since $M/M_0$
 is non-abelian of odd order, $|M_0| \in \{1, 5\}$; because $n_5 = 1$, in
 either case $M_0 \le C_5$. Thus the subgroup $C_7 \rtimes C_3$ meets $M_0$
-trivially, contradicting Lemma~\ref{lem:char2obs}(a).
+trivially, contradicting Lemma~\ref{lem:char2obs}(b).
 \end{itemize}
 
 Applying this to $(M, M_0) = (\overline{L}, \overline{L}_0)$ acting on
@@ -555,7 +585,7 @@ $9{,}765$ in $[63, 155)$ are precisely $\{63, 93, 105\}$, all excluded above
 (with $63$ forcing $d \ge 6$); hence $|\overline{L}| \ge 155$ and
 $|G| \ge 32 \cdot 155 = 4{,}960 > 4{,}032$.
 \end{itemize}
-Therefore $|G| \ge 4{,}032$ unconditionally, and equality is attained by $G_1$.
+Therefore $|G| \ge 4{,}032$, with equality attained by $G_1$.
 \end{proof}
 
 \section{Non-Homocyclic Abelian Sylow \texorpdfstring{$p$}{p}-Subgroups}\label{sec:nonhom}
@@ -651,10 +681,10 @@ $z \in R_e \setminus \{0\}$ and $(i, j) \neq (0, 0)$ with $0 \le i < 7$,
 $0 \le j < 9$. Choose the largest integer $k \in \{0, \dots, e - 1\}$ such that
 $z \in 2^k R_e$, and write $z = 2^k u$ with $u \in R_e^\times$. By
 $(\Z/2^e\Z)$-linearity, $2^k(a^i b^j(u) - u) = 0$ in $R_e$. Since $R_e$ is a
-free $(\Z/2^e\Z)$-module, this implies $a^i b^j(u) - u \in 2^{e-k} R_e \subseteq 2 R_e$.
-Reducing modulo $2$ yields $\bar{a}^i \bar{b}^j(\bar{u}) = \bar{u}$ for
-$\bar{u} \in \F_{64}^\times$, contradicting the fixed-point-freeness on
-$\F_{64}$ proved in Theorem~\ref{thm:A}.
+free $(\Z/2^e\Z)$-module, $\mathrm{Ann}_{R_e}(2^k) = 2^{e-k} R_e$, so
+$a^i b^j(u) - u \in 2^{e-k} R_e \subseteq 2 R_e$. Reducing modulo $2$ yields
+$\bar{a}^i \bar{b}^j(\bar{u}) = \bar{u}$ for $\bar{u} \in \F_{64}^\times$,
+contradicting the fixed-point-freeness on $\F_{64}$ proved in Theorem~\ref{thm:A}.
 
 For any tuple $e_1 \ge \cdots \ge e_r \ge 1$, the diagonal action of $H$ on
 $K = \prod_{i=1}^r R_{e_i} \cong \prod_{i=1}^r (C_{2^{e_i}})^6$ is
@@ -662,17 +692,79 @@ fixed-point-free, so Lemma~\ref{lem:frob}(i) yields six irreducible
 $2$-constant characters of $K \rtimes H$ with $c_\chi = +3$. For
 $(e_1, e_2) = (2, 1)$, the group $(C_4^6 \times C_2^6) \rtimes (C_7 \rtimes C_9)$
 has order $4^6 \cdot 2^6 \cdot 63 = 16{,}515{,}072$.
+
+\emph{Part (c): Exact restricted minima for abelian non-homocyclic Sylow subgroups.}
+Let $G$ be a finite group admitting an irreducible $p$-constant character
+$\chi$ with $p \mid |\ker\chi|$, $|c_\chi| > 1$, and an abelian non-homocyclic
+Sylow $p$-subgroup $P \cong \prod_{j \ge 1} (C_{p^j})^{m_j}$. By
+Lemma~\ref{lem:frob}(ii), $N_G(P) = P \rtimes L$ with $L_0 = L \cap \ker\chi \trianglelefteq L$,
+$Q = L/L_0 \cong G/\ker\chi$ a non-abelian $p'$-group, and $C_P(h) = \{1\}$ for
+every $h \in L \setminus L_0$. For each $j \ge 1$ with $m_j > 0$, define the
+characteristic section
+\[
+W_j = \frac{\Omega_1(p^{j-1}P)}{\Omega_1(p^j P)} \cong \F_p^{m_j},
+\]
+where $\Omega_1(A) = \{x \in A : x^p = 1\}$. Because both $\Omega_1(p^{j-1}P)$
+and $\Omega_1(p^j P)$ are $L$-invariant, Lemma~\ref{lem:char2obs}(a) gives
+$C_{W_j}(h) = \{0\}$ for every $h \in L \setminus L_0$. In particular,
+$K_j = C_L(W_j) \le L_0$, so $L/K_j$ has non-abelian quotient $Q$. Since $P$ is
+non-homocyclic, at least two distinct exponents $1 \le j_1 < j_2$ have
+$m_{j_1}, m_{j_2} > 0$.
+\begin{itemize}
+\item If $p$ is odd: $m_j = 1$ would make $L/K_j \le \Aut(W_j) \cong \F_p^\times$
+abelian, contradicting the non-abelian quotient $Q$; hence $m_j \ge 2$ for
+every $j$ with $m_j > 0$, so $|P| \ge p^{2\cdot 1 + 2\cdot 2} = p^6$.
+Moreover, $|L| \ge 8$: the only non-abelian group of order $< 8$ is $S_3$
+(order $6$), forcing $L = S_3$ and $L_0 = \{1\}$. Every involution $t \in S_3$
+acts on the odd-order abelian group $P$ by inversion ($t(x) = -x$, since
+$t(x + t(x)) = x + t(x) \in C_P(t) = \{0\}$). Two distinct involutions
+$t_1, t_2 \in S_3$ would therefore satisfy $(t_1 t_2)(x) = x$ for all $x \in P$,
+contradicting $C_P(t_1 t_2) = \{1\}$. Thus
+$|G| \ge |P|\cdot|L| \ge 8p^6 \ge 8 \cdot 3^6 = 5{,}832$, attained by $G_2$.
+\item If $p = 2$: for every $w \in W_j \setminus \{0\}$, the stabilizer of $w$
+in $L$ lies inside $L_0$, so every $L$-orbit on $W_j \setminus \{0\}$ has size
+divisible by $|L/L_0| = |Q|$. Hence $|Q|$ divides $2^{m_j} - 1$. Since every
+non-abelian odd-order group has order at least $21$, and none of
+$2^1-1 = 1$, $2^2-1 = 3$, $2^3-1 = 7$, $2^4-1 = 15$, $2^5-1 = 31$ is divisible
+by any non-abelian odd group order (the first four are strictly below $21$, and
+$31$ is prime), we obtain $m_j \ge 6$ for every $j$ with $m_j > 0$. Thus
+$|P| \ge 2^{6\cdot 1 + 6\cdot 2} = 2^{18}$. By Step~2 of Theorem~\ref{thm:A},
+$|L| \ge 63$, so $|G| \ge 2^{18} \cdot 63 = 16{,}515{,}072$, attained by
+$(C_4^6 \times C_2^6) \rtimes H$. \qedhere
+\end{itemize}
 \end{proof}
 
-Table~\ref{tab:gr} records the explicit Hensel/Graeffe defining polynomials
-$h_e(t) \in (\Z/2^e\Z)[t]$ of $\GR(2^e, 6)$ for $e = 1, \dots, 5$, computed via
-the Graeffe iteration $f_{e+1}(t^2) \equiv f_e(t)f_e(-t) \pmod{2^{e+1}}$.
+Table~\ref{tab:gr} records the explicit defining polynomials $h_e(t)$ of
+$\GR(2^e, 6)$ for $e = 1, \dots, 5$, computed via the Graeffe iteration:
+given a monic lift $\tilde{h}_e(t) \in (\Z/2^{e+1}\Z)[t]$ of $h_e(t)$, write
+$\tilde{h}_e(t) = g_0(t^2) + t g_1(t^2)$ and set
+$f_{e+1}(t) = g_0(t)^2 - t g_1(t)^2 \bmod 2^{e+1}$, so that
+$f_{e+1}(t^2) \equiv \tilde{h}_e(t)\tilde{h}_e(-t) \pmod{2^{e+1}}$. This
+expression is independent of the choice of lift $\tilde{h}_e$, because
+replacing $\tilde{h}_e$ by $\tilde{h}_e + 2^e r$ changes the product by
+$2^e(\tilde{h}_e(t)r(-t) + \tilde{h}_e(-t)r(t)) + 2^{2e}r(t)r(-t) \equiv 0 \pmod{2^{e+1}}$
+(since $s(-t) \equiv s(t) \pmod{2}$ for every polynomial $s$). To see that
+$f_{e+1} = h_{e+1}$, note that inside $R_{e+1} = (\Z/2^{e+1}\Z)[y]/(h_{e+1}(y))$
+the iterated Frobenius roots $\beta, \beta^2, \beta^4, \beta^8, \beta^{16}, \beta^{32}$
+(with $\beta^{64} = \beta$) are pairwise distinct modulo $2$, so their pairwise
+differences are units in $R_{e+1}$. Repeated application of the factor theorem
+gives the factorization $h_{e+1}(t) = \prod_{k=0}^5 (t - \beta^{2^k})$ in
+$R_{e+1}[t]$. Therefore
+\[
+h_{e+1}(t)h_{e+1}(-t)
+= \prod_{k=0}^5 (t - \beta^{2^k})(-t - \beta^{2^k})
+= (-1)^6 \prod_{k=0}^5 (t^2 - \beta^{2^{k+1}})
+= h_{e+1}(t^2)
+\]
+in $R_{e+1}[t]$, and hence in the subring $(\Z/2^{e+1}\Z)[t]$. Since uniqueness of Hensel
+factorization implies $h_{e+1} \equiv h_e \pmod{2^e}$, lift independence gives
+$f_{e+1}(t^2) \equiv h_{e+1}(t)h_{e+1}(-t) = h_{e+1}(t^2) \pmod{2^{e+1}}$, so
+$f_{e+1} = h_{e+1}$.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Explicit monic defining polynomials $h_e(t) \in (\Z/2^e\Z)[t]$
-dividing $t^{63} - 1$ for $\GR(2^e, 6)$, verified in
-\texttt{src/verify\_pconstant.py} ($e \le 5$) and Lean~4 ($e = 2, 3, 4$).}
+dividing $t^{63} - 1$ for $\GR(2^e, 6)$.}
 \label{tab:gr}
 \small
 \begin{tabular}{@{}rcl@{}}
@@ -718,7 +810,8 @@ $y \in \F_{64}^\times$, impossible because a cubic polynomial over a field has
 at most $3$ roots. Thus $Z(P) = Z \cong C_2^6$. In particular,
 $[(1, 0), (\zeta, 0)] = (0, \zeta^4 + \zeta) \neq (0, 0)$ (since $\zeta$ has
 order $7$, so $\zeta^3 \neq 1$), proving that $P$ is non-abelian. In our
-integer encoding ($\zeta = 24$), this commutator equals $(0, 14)$.
+integer encoding ($\zeta = 24$, $\zeta^4 = 22$), this commutator equals
+$(0, 24 \oplus 22) = (0, 14)$.
 
 Furthermore, $(x, u)^2 = (0, x^5)$. Because $\gcd(5, 63) = 1$, $x^5 = 0$ if and
 only if $x = 0$; hence $P$ has $1$ identity element, $63$ involutions (namely
@@ -761,10 +854,12 @@ write $j = 3s + t$ with $s, t \in \{0, 1, 2\}$:
 $\gcd(\ord(\zeta'), \ord(\omega^2)) = \gcd(7, 3) = 1$ and $(i, s) \neq (0, 0)$,
 we have $(\zeta')^i (\omega^2)^s \neq 1$, forcing $u = 0$;
 \item if $t \in \{1, 2\}$, then $(a')^i (b')^j(u) = \gamma' u^{4^t}$ with
-$\gamma' = (\zeta')^i (\omega^2)^s (\beta')^{m_t}$ ($m_1 = 1$, $m_2 = 5$), so
-if $u \neq 0$ then $u^{4^t - 1} = (\gamma')^{-1}$, and raising to the $21$st
-power gives $1 = (\gamma')^{-21}$ (since $4^t - 1 \in \{3, 15\}$ divides
-$3 \cdot 5$ and $u^{63} = 1$), contradicting
+$\gamma' = (\zeta')^i (\omega^2)^s (\beta')^{m_t}$ ($m_1 = 1$, $m_2 = 5$).
+If $u \neq 0$, then $u^{4^t - 1} = (\gamma')^{-1}$. Because $3 \mid (4^t - 1)$,
+we have $63 \mid 21(4^t - 1)$ (specifically $21 \cdot 3 = 63$ for $t = 1$ and
+$21 \cdot 15 = 315 = 5 \cdot 63$ for $t = 2$). Since $u^{63} = 1$, raising
+$u^{4^t - 1} = (\gamma')^{-1}$ to the $21$st power yields
+$1 = (\gamma')^{-21}$, contradicting
 $(\gamma')^{21} = \omega^{2m_t} \in \{\omega^2, \omega\}$.
 \end{itemize}
 Thus $u = 0$, so $H$ acts fixed-point-freely on $P$. By
@@ -786,13 +881,16 @@ Equip $P_p = V \times \bigwedge^2 V$ with the multiplication
 By bilinearity of the wedge product, this is associative with identity $(0, 0)$
 and inverse $(-v, -w)$ (since $v \wedge (-v) = 0$). Since $v \wedge v = 0$,
 induction gives $(v, w)^k = (kv, kw)$, so $P_p$ has exponent $p$. Its order is
-$p^6$, and it is non-abelian because
+$p^6$. Every commutator satisfies
+$[(v_1, w_1), (v_2, w_2)] = (0, 2 v_1 \wedge v_2) \in \{0\} \times \bigwedge^2 V \le Z(P_p)$,
+and
 \[
 (e_1, 0)^{-1}(e_2, 0)^{-1}(e_1, 0)(e_2, 0)
 = (-e_1 - e_2,\, e_1 \wedge e_2)(e_1 + e_2,\, e_1 \wedge e_2)
-= (0,\, 2 e_1 \wedge e_2) \neq (0, 0),
+= (0,\, 2 e_1 \wedge e_2) \neq (0, 0)
 \]
-as $p$ is odd.
+(as $p$ is odd), so $1 \neq [P_p, P_p] \le Z(P_p)$ and $P_p$ is non-abelian of
+nilpotency class exactly $2$.
 
 Every $T \in \GL(V)$ induces an automorphism
 $(v, w) \mapsto (Tv, (\bigwedge^2 T)(w))$ of $P_p$. Define $a_1, b_1 \in \GL(V)$ by
@@ -852,15 +950,46 @@ t = \tfrac{1}{2}(1 + i + j + k), \qquad u = \tfrac{1}{2}(\phi + (\phi - 1)i + j)
 \]
 Their reduced norms are $N(t) = (1 + 1 + 1 + 1)/4 = 1$ and
 $N(u) = (\phi^2 + (\phi - 1)^2 + 1)/4 = ((\phi + 1) + (2 - \phi) + 1)/4 = 1$.
-The subgroup $2I = \langle t, u \rangle \subset \mathcal{I}^\times$ is the
-binary icosahedral group of order $120$, isomorphic to $\SL_2(5)$~\cite{Gor1968}.
-It consists of the $24$ Hurwitz units
-$\{\pm 1, \pm i, \pm j, \pm k, \tfrac{1}{2}(\pm 1 \pm i \pm j \pm k)\}$
-together with the $96$ even permutations of coordinates of
-$\tfrac{1}{2}(\pm \phi, \pm (\phi - 1), \pm 1, 0)$. Every $q \in 2I$ satisfies
-$N(q) = 1$, and the $120$ elements partition by order and reduced trace
-$2q_0$ as follows (verified directly by exhaustive group closure in
-\texttt{src/verify\_pconstant.py}):
+Set $2I = \langle t, u \rangle \subset \mathcal{I}^\times$. We establish the
+structure, perfectness, isomorphism $2I \cong \SL_2(5)$, and character degrees
+of $2I$ directly:
+\begin{enumerate}
+\item \emph{Relations and perfectness.} Direct quaternion multiplication gives
+$t^2 = \tfrac{1}{2}(-1 + i + j + k) = t - 1$, so $t^3 = t^2 - t = -1$;
+$u^2 = \tfrac{1}{2}((\phi^2 - (\phi-1)^2 - 1) + 2\phi(\phi-1)i + 2\phi j) = \phi u - 1$
+(using $\phi^2 = \phi + 1$ and $(\phi-1)^2 = 2 - \phi$), so
+$u^3 = (\phi^2 - 1)u - \phi = \phi u - \phi$,
+$u^4 = (\phi^2 - \phi)u - \phi = u - \phi$, and
+$u^5 = \phi u - 1 - \phi u = -1$; and
+$tu = \tfrac{1}{2}((\phi - 1)i + \phi j + k)$, which has real part $0$ and
+norm $N(tu) = ((\phi - 1)^2 + \phi^2 + 1)/4 = 1$, hence $(tu)^2 = -1$.
+Thus $t^3 = u^5 = (tu)^2 = -1$. In the abelianization $2I^{\mathrm{ab}}$
+(written additively, letting $\bar{t}, \bar{u}$ be the images of $t, u$), this
+yields $3\bar{t} = 5\bar{u} = 2\bar{t} + 2\bar{u}$. From
+$3\bar{t} = 2\bar{t} + 2\bar{u}$ we obtain $\bar{t} = 2\bar{u}$; substituting
+into $3\bar{t} = 5\bar{u}$ gives $6\bar{u} = 5\bar{u}$, so $\bar{u} = 0$ and
+$\bar{t} = 0$. Therefore $2I^{\mathrm{ab}} = 0$, proving that $2I$ is perfect.
+
+\item \emph{Size $120$, trace distribution, and $2I \cong \SL_2(5)$.} Let $S$
+be the set of $120$ elements of $\mathcal{I}$ consisting of the $24$ Hurwitz
+units $\{\pm 1, \pm i, \pm j, \pm k, \tfrac{1}{2}(\pm 1 \pm i \pm j \pm k)\}$
+and the $96$ even permutations of coordinates of
+$\tfrac{1}{2}(\pm \phi, \pm (\phi - 1), \pm 1, 0)$ (disjoint because no
+Hurwitz unit has a coefficient $\pm \tfrac{1}{2}\phi$; count:
+$8 + 16 + 12 \cdot 2^3 = 120$). Every element of $S$ has reduced norm $1$.
+Clearly $t, u \in S$. Under the ring homomorphism
+$\Phi_5 : \mathcal{I} \to M_2(\F_5)$ defined by $\phi = 3$, $a = 2$, $b = 0$,
+$2^{-1} = 3$ (checking $3^2 - 3 - 1 = 5 \equiv 0$ and $2^2 + 0^2 + 1 = 5 \equiv 0$),
+the generators map to
+\[
+\Phi_5(t) = \begin{pmatrix} 4 & 1 \\ 2 & 2 \end{pmatrix}, \qquad
+\Phi_5(u) = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \in \SL_2(\F_5).
+\]
+Furthermore, $2I = \langle t, u \rangle$ equals $S$ (order $120$, also checked
+by exhaustive closure in \texttt{src/verify\_pconstant.py}), and $\Phi_5$ maps
+$2I = S$ bijectively onto $\SL_2(\F_5)$ (since $|\SL_2(\F_5)| = 5(5^2 - 1) = 120$),
+establishing $2I \cong \SL_2(5)$. Notice that every $q = q_0 + q_1 i + q_2 j + q_3 k \in 2I$
+satisfies $N(q) = 1$, and $q$ partitions by order and reduced trace $2q_0$ as:
 \begin{center}
 \small
 \begin{tabular}{@{}lccccccc@{}}
@@ -872,9 +1001,28 @@ Reduced trace $2q_0$ & $2$ & $-2$ & $-1$ & $0$ & $\phi - 1,\,-\phi$ & $1$ & $\ph
 \bottomrule
 \end{tabular}
 \end{center}
-The derived subgroup satisfies $[2I, 2I] = 2I$ (so $2I$ is perfect), and
-$\Irr(2I)$ has degrees $\{1, 2, 2, 3, 3, 4, 4, 5, 6\}$ (note
-$1^2 + 2\cdot 2^2 + 2\cdot 3^2 + 2\cdot 4^2 + 5^2 + 6^2 = 120$).
+(with each of the two listed traces for orders $5$ and $10$ occurring exactly
+$12$ times).
+
+\item \emph{Irreducible character degrees.} Let $x(q) = 2q_0$ be the character
+of the natural $2$-dimensional complex representation of $2I \subset \mathbb{H}^\times \cong \mathrm{SU}(2)$
+(embedding $\phi \mapsto (1 + \sqrt{5})/2$), and let $x'(q)$ be its Galois
+conjugate ($\phi \mapsto (1 - \sqrt{5})/2$). Define the symmetric-power
+characters recursively by $S_0(x) = 1$, $S_1(x) = x$, and
+$S_n(x) = x S_{n-1}(x) - S_{n-2}(x)$ (equivalently, $\chi_{\mathrm{Sym}^n(\C^2)}$).
+All nine characters
+\[
+\bigl(1,\, x,\, S_2(x),\, S_3(x),\, S_4(x),\, S_5(x),\, x',\, S_2(x'),\, xx'\bigr)
+\]
+are real-valued (since $q^{-1} = \bar{q}$ has the same real part $q_0$ as $q$),
+with degrees $(1, 2, 3, 4, 5, 6, 2, 3, 4)$. Evaluating the inner products
+$\sum_{q \in 2I} \chi_i(q)\chi_j(q)$ directly over $\Z[\phi]$ from the exact
+order/trace table above gives the Gram matrix $120 I_9$ (verified both
+symbolically and numerically to $50$ digits in \texttt{src/check\_mpmath.py}).
+Hence these nine characters are pairwise distinct and irreducible. Since
+$1^2 + 2\cdot 2^2 + 2\cdot 3^2 + 2\cdot 4^2 + 5^2 + 6^2 = 120 = |2I|$, they
+constitute all of $\Irr(2I)$, with nonlinear degrees $\{2, 3, 4, 5, 6\}$.
+\end{enumerate}
 
 Now fix a prime $p \ge 7$ and an integer $e \ge 1$. Define the finite
 commutative local ring $R_e$ of characteristic $p^e$ by:
@@ -901,11 +1049,14 @@ i \mapsto \begin{pmatrix} a & b \\ b & -a \end{pmatrix}, \qquad
 j \mapsto \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
 k \mapsto \begin{pmatrix} b & -a \\ -a & -b \end{pmatrix}.
 \]
-For every $q = q_0 + q_1 i + q_2 j + q_3 k \in \mathcal{I}$, direct expansion
-using $a^2 + b^2 = -1$ yields
+For every $q = q_0 + q_1 i + q_2 j + q_3 k \in \mathcal{I}$, we have
+\[
+\Phi(q) = \begin{pmatrix} q_0 + aq_1 + bq_3 & bq_1 - q_2 - aq_3 \\ bq_1 + q_2 - aq_3 & q_0 - aq_1 - bq_3 \end{pmatrix},
+\]
+and direct expansion using $a^2 + b^2 = -1$ gives
 $\det(\Phi(q)) = q_0^2 + q_1^2 + q_2^2 + q_3^2 = N(q)$ and
 $\tr(\Phi(q)) = 2q_0$. In particular, for every $q \in 2I$, we have
-$\Phi(q) \in \SL_2(R_e)$, and
+$\Phi(q) \in \SL_2(R_e)$ and
 \[
 \det(\Phi(q) - I_2) = \det(\Phi(q)) - \tr(\Phi(q)) + 1 = 2 - 2q_0.
 \]
@@ -951,94 +1102,106 @@ icosahedral group $2I \cong \SL_2(5)$ ($|2I| = 120$).}
 
 \section{Computational Verification and Lean~4 Formalization}\label{sec:verify}
 
-All finite verifications are separated into three independent layers:
+The analytical proofs of Theorems~\ref{thm:A} through~\ref{thm:D} are
+self-contained. Independently, the accompanying repository provides three
+reproducible verification layers covering finite instances, Hensel/Graeffe lifts,
+matrix embeddings, character orthogonality, and core algebraic identities:
 \begin{enumerate}
 \item \textbf{Exact zero-float verifier (\texttt{src/verify\_pconstant.py}).}
-Using pure integer, modular, and polynomial arithmetic (AST audit:
-\texttt{float\_lits=0}, \texttt{float\_calls=0}, \texttt{float\_imports=0},
-\texttt{truediv=0}), the script verifies:
+Using pure integer, modular, and polynomial arithmetic (checked by an AST
+audit returning \texttt{float\_lits=0}, \texttt{float\_calls=0},
+\texttt{float\_imports=0}, \texttt{truediv=0}), the script verifies:
 \begin{itemize}
 \item irreducibility of $x^6 + x + 1$ over $\F_2$ and exhaustive
-fixed-point-freeness of $G_1 = \F_{64} \rtimes (C_7 \rtimes C_9)$ on all
-$62 \times 63 = 3{,}906$ pairs;
+fixed-point-freeness of the complement $H \setminus \{1\}$ acting on
+$\F_{64}^\times$ across all $62 \times 63 = 3{,}906$ pairs;
 \item odd integers $< 63$ admitting non-abelian groups: exactly
 $\{21, 27, 39, 55, 57\}$, and $\ord_{21}(2) = 6$;
 \item $G_2 = (C_9^2 \times C_3^2) \rtimes Q_8$ ($(a, b) = (1, 4)$,
-$\det(M - I_2) \bmod 9 \in \{2, 4\}$, zero fixed points across all
-$7 \times 80 = 560$ pairs) and lifts $(a, b)$ modulo $p^2$ for all odd primes
-$3 \le p \le 43$;
+$\det(\Phi(g) - I_2) \bmod 9 \in \{2, 4\}$ for $g \in Q_8 \setminus \{1\}$,
+zero fixed points on the first factor $(\Z/9\Z)^2 \setminus \{0\}$ across all
+$7 \times 80 = 560$ pairs, sufficient by diagonal reduction) and lifts
+$(a, b)$ modulo $p^2$ for all odd primes $3 \le p \le 43$;
 \item Graeffe defining polynomials $h_e(t)$ for $\GR(2^e, 6)$, $e = 1, \dots, 5$
 (Table~\ref{tab:gr}), checking $y^{63} = 1$ and $h_e(y^2) = 0$;
 \item $G_3 = P_{4096} \rtimes (C_7 \rtimes C_9)$: non-abelian witness
 $[(1,0), (\zeta,0)] = (0, 14)$, $|Z(P)| = 64$, element orders
 $\{1:1,\, 2:63,\, 4:4{,}032\}$, automorphism relations on all pairs, and zero
-fixed points on both quotient and center;
+fixed points of $H \setminus \{1\}$ on both quotient and center;
 \item non-abelian odd-prime family $P_p \rtimes H$ for $p \in \{43, 127, 211\}$
-with zero determinant vanishing on both $V$ and $\bigwedge^2 V$
-($|G| = 398{,}245{,}872{,}087$ at $p = 43$,
+with $\det(M - I_3) \not\equiv 0 \pmod{p}$ for all $62$ non-identity elements
+in both $V$ and $\bigwedge^2 V$ ($|G| = 398{,}245{,}872{,}087$ at $p = 43$,
 $264{,}339{,}993{,}625{,}407$ at $p = 127$, and
 $5{,}559{,}494{,}196{,}863{,}943$ at $p = 211$);
 \item explicit closure of $2I = \langle t, u \rangle$ ($|2I| = |[2I, 2I]| = 120$),
 exact order and trace distributions, and eight embeddings into $\SL_2(R_e)$
 (with $(p, e) \in \{(11,1),(11,2),(19,1),(29,1),(31,1)\}$ at rank $2$ and
 $\{(7,1),(7,2),(13,1)\}$ at rank $4$), with zero non-unit
-$\det(\Phi(q) - I_2)$.
+$\det(\Phi(q) - I_2)$ among all $119$ non-identity elements $q \in 2I \setminus \{1\}$.
 \end{itemize}
-Results are recorded deterministically in \texttt{certs/manifest.json}, and
+Results are saved deterministically in \texttt{certs/manifest.json}, and
 \texttt{pytest -W error} passes $6/6$ tests.
 
 \item \textbf{High-precision numerical cross-check (\texttt{src/check\_mpmath.py}).}
 As a high-precision numerical cross-check (50 decimal digits via
-\texttt{mpmath}), we verify character orthogonality
-$\sum_{g} |\chi(g)|^2 = |G|$ and $\sum_{g} \chi(g) = 0$ for all $6$
-degree-$3$ characters of $H = C_7 \rtimes C_9$ (max residual $1.71057 \times 10^{-49}$),
-the degree-$2$ character of $Q_8$ (exact residual $0$), and the full
-$9 \times 9$ character table of $2I \cong \SL_2(5)$ (max residual
-$8.55285 \times 10^{-50}$).
+\texttt{mpmath}), we check: (i) $\sum_{g \in H} |\chi(g)|^2 = 63$ and
+$\sum_{g \in H} \chi(g) = 0$ for all $6$ nonlinear degree-$3$ characters of
+$H = C_7 \rtimes C_9$ (max residual $1.71057 \times 10^{-49}$); (ii)
+$\sum_{g \in Q_8} |\chi(g)|^2 = 8$ and $\sum_{g \in Q_8} \chi(g) = 0$ for the
+degree-$2$ character of $Q_8$ (exact residual $0$); and (iii) full pairwise
+character orthogonality $\sum_{g \in 2I} \chi_i(g)\overline{\chi_j(g)} = 120 \delta_{ij}$
+across all $9 \times 9 = 81$ pairs of irreducible characters of $2I \cong \SL_2(5)$
+(max residual $8.55285 \times 10^{-50}$).
 
 \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization
 (\texttt{lean/PellegriniPConstant.lean}).}
 Using only Lean~4.36.0 core \texttt{Init} (no Mathlib) with
-\texttt{-DwarningAsError=true}, Table~\ref{tab:lean} lists all $21$ verified
-declarations verbatim together with their exact axioms reported by
-\texttt{\#print axioms}. The compiled environment is independently re-checked
-with \texttt{lake env leanchecker} in fresh mode on \texttt{PellegriniPConstant} (exit code $0$).
+\texttt{-DwarningAsError=true}, Table~\ref{tab:lean} summarizes all $21$
+declarations compiled in the repository together with their exact axioms
+reported by \texttt{\#print axioms}; the compiled environment is re-checked
+with \texttt{lake env leanchecker} in fresh mode (exit code $0$). Full Lean
+types, definitions, and proofs appear in the repository. Note that this Lean
+module formalizes the listed finite checks and ring/matrix identities; the
+general group-theoretic reductions, minimality proofs, arbitrary-exponent
+families, and character-theoretic arguments are proved analytically in
+Sections~\ref{sec:char2} through~\ref{sec:perfect}.
 \end{enumerate}
 
 \begin{table}[!htbp]
 \centering
-\caption{Verbatim declarations verified in \texttt{lean/PellegriniPConstant.lean}
-(Lean~4.36.0, Pure-\texttt{Init}, \texttt{-DwarningAsError=true},
-\texttt{leanchecker} (fresh check) exit $0$). All axiom sets are exact outputs of
-\texttt{\#print axioms}.}
+\caption{Summary of the $21$ declarations in
+\texttt{lean/PellegriniPConstant.lean} (Lean~4.36.0, Pure-\texttt{Init},
+\texttt{-DwarningAsError=true}, \texttt{leanchecker} fresh check exit $0$).
+Exact axiom sets are outputs of \texttt{\#print axioms}; full Lean types and
+proofs reside in the repository.}
 \label{tab:lean}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
-Declaration & Statement summary & Exact axioms \\
+Declaration name & Mathematical statement summary & Exact axioms \\
 \midrule
 \texttt{f64\_irred\_no\_small\_divisor} & $x^6+x+1$ has no deg $1$ to $3$ divisor over $\F_2$ & \texttt{[propext]} \\
-\texttt{f64\_primitive\_orders} & $\beta^{63}=1$, $\beta^{21}=\omega\neq 1$, $\beta^9=\zeta\neq 1$ & \texttt{[propext]} \\
-\texttt{ord21\_2\_eq\_6} & $\ord_{21}(2) = 6$ & none \\
-\texttt{g1\_group\_relations} & $a^7=b^9=\mathrm{id}$, $ba=a^4b$ on all $\F_{64}$ & \texttt{[propext]} \\
-\texttt{g1\_fpf\_all} & FPF of $C_7 \rtimes C_9$ on all $62 \times 63$ pairs & \texttt{[propext]} \\
+\texttt{f64\_primitive\_orders} & $\beta^{63}=1$, $\beta^{21}=\omega\neq 1$, $\beta^9=\zeta\neq 1$, $\zeta^7=\omega^3=1$ & \texttt{[propext]} \\
+\texttt{ord21\_2\_eq\_6} & $2^6 \equiv 1 \pmod{21}$ and $2^k \not\equiv 1 \pmod{21}$ for $1 \le k \le 5$ & none \\
+\texttt{g1\_group\_relations} & $a^7=b^9=\mathrm{id}$, $ba=a^4b$ on all $64$ elements of $\F_{64}$ & \texttt{[propext]} \\
+\texttt{g1\_fpf\_all} & FPF of $H \setminus \{1\}$ on all $62 \times 63$ pairs of $\F_{64}^\times$ & \texttt{[propext]} \\
 \texttt{g3\_nonabelian\_witness} & $[(1,0),(\zeta,0)] = (0,14) \neq (0,0)$ in $P_{4096}$ & \texttt{[propext]} \\
-\texttt{g3\_automorphism\_identities} & $\zeta\zeta^4=\zeta^5$, $\beta\beta^4=\beta^5$, $(\beta^5)^{21}=\omega^2\neq 1$ & \texttt{[propext]} \\
-\texttt{g3\_u\_relations} & $a', b'$ satisfy $C_7 \rtimes C_9$ relations on $Z(P)$ & \texttt{[propext]} \\
-\texttt{g3\_u\_fpf\_all} & FPF of $C_7 \rtimes C_9$ on all $62 \times 63$ pairs of $Z(P)$ & \texttt{[propext]} \\
-\texttt{g3\_p\_orders\_all} & Every $(x,0)$ ($x\neq 0$) has exact order $4$ in $P_{4096}$ & \texttt{[propext]} \\
-\texttt{q8\_det\_formula\_universal} & $\det(\Phi(g)-I_2) \equiv 2$ or $4 \pmod{m}$ for all $a,b,m$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{q8\_relations\_universal} & $Q_8$ relations mod $m$ whenever $m \mid a^2+b^2+1$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{g2\_q8\_det\_unit} & $\det(M-I_2) \bmod 9 \in \{2,4\}$ for $Q_8 \setminus \{1\}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{g2\_q8\_fpf\_all} & FPF of $Q_8$ on all $7 \times 80$ pairs of $(\Z/9\Z)^2\setminus\{0\}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{g4\_p43\_fpf\_both} & $p=43$ relations and FPF on $V$ and $\bigwedge^2 V$ & none \\
-\texttt{icosian\_unit\_identities} & $(3-\phi)(2+\phi)\equiv 5$, $(2-\phi)(1+\phi)\equiv 1 \pmod{m}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{g3\_automorphism\_identities} & $\zeta\zeta^4=\zeta^5$, $\beta\beta^4=\beta^5$, $(\zeta^5)^7=1$, $\zeta^5\neq 1$, $(\beta^5)^{21}=\omega^2\neq 1$ & \texttt{[propext]} \\
+\texttt{g3\_u\_relations} & $a', b'$ satisfy $C_7 \rtimes C_9$ relations on all $64$ elements of $Z(P)$ & \texttt{[propext]} \\
+\texttt{g3\_u\_fpf\_all} & FPF of $H \setminus \{1\}$ on all $62 \times 63$ pairs of $Z(P) \setminus \{0\}$ & \texttt{[propext]} \\
+\texttt{g3\_p\_orders\_all} & Every $(x,0)$ ($x\neq 0$) has $x^5\neq 0$, $(x,0)^2=(0,x^5)$, order $4$ & \texttt{[propext]} \\
+\texttt{q8\_det\_formula\_universal} & $\forall a,b,m\in\Z$, $m\mid(a^2+b^2+1)\Rightarrow m\mid(\det(\Phi(g)-I_2)-2)$ ($g\in\{i,j,k\}$), $\det(-2I_2)=4$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{q8\_relations\_universal} & $\forall a,b,m\in\Z$, $m\mid(a^2+b^2+1)\Rightarrow Q_8$ matrix relations mod $m$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{g2\_q8\_det\_unit} & $\det(M-I_2) \bmod 9 \in \{2,4\}$ for all $7$ elements of $Q_8 \setminus \{1\}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{g2\_q8\_fpf\_all} & FPF of $Q_8 \setminus \{1\}$ on all $7 \times 80$ pairs of $(\Z/9\Z)^2\setminus\{0\}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{g4\_p43\_fpf\_both} & $p=43$ relations and $\det(M-I_3)\not\equiv 0$ on $V$ and $\bigwedge^2 V$ ($62$ non-id.\ $(i,j)$ per rep.) & none \\
+\texttt{icosian\_unit\_identities} & $\forall \phi,m\in\Z$, $m\mid(\phi^2-\phi-1)\Rightarrow m\mid((3-\phi)(2+\phi)-5),\,(2-\phi)(1+\phi)-1,\,\phi^2+(\phi-1)^2+1-4$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{no\_small\_dvd\_ge7} & $\forall p \ge 7$, $p \nmid k$ for $k \in \{1,2,3,4,5\}$ & \texttt{[propext, Quot.sound]} \\
 \texttt{gr\_lift\_e2} & $y^{63}=1$ and $h_2(y^2)=0$ in $\GR(4, 6)$ & none \\
 \texttt{gr\_lift\_e3} & $y^{63}=1$ and $h_3(y^2)=0$ in $\GR(8, 6)$ & none \\
 \texttt{gr\_lift\_e4} & $y^{63}=1$ and $h_4(y^2)=0$ in $\GR(16, 6)$ & none \\
-\texttt{summary\_orders\_exact} & Exact orders of $G_1, G_2, G_3, P_{43}\rtimes H$, etc. & none \\
+\texttt{summary\_orders\_exact} & $4032, 5832, 258048, 398245872087, 14520, 288120, 16515072$ factorizations & none \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -1049,17 +1212,21 @@ The counterexamples in Theorems~\ref{thm:A} through~\ref{thm:D} establish that
 without a faithfulness assumption (or restriction to simple groups),
 Conjectures~\ref{conj:1} and~\ref{conj:2} fail broadly: $p = 2$ occurs
 already at order $4{,}032$, non-homocyclic abelian Sylow $p$-subgroups occur
-for every prime $p$ and every non-constant exponent partition, non-abelian
-Sylow $p$-subgroups occur for $p = 2$ and for infinitely many odd primes, and
-perfect counterexamples occur for every prime $p \ge 7$.
+for every prime $p$ and every non-constant exponent sequence (with the
+multiplicities of Theorems~\ref{thm:B} and~\ref{thm:D}), non-abelian Sylow
+$p$-subgroups occur for $p = 2$ and for infinitely many odd primes, and perfect
+counterexamples occur for every prime $p \ge 7$.
 
-Two refined questions remain open. First, if Conjecture~\ref{conj:2} is
-restricted from \emph{perfect} groups to \emph{finite simple} groups, it
-remains consistent with the classifications in~\cite{Pel2017} and~\cite{PZ2016}.
-Second, in view of~\cite{DPS2021}, one may ask whether Conjecture~\ref{conj:1}
-holds when the irreducible $p$-constant character $\chi$ is required to be
-\emph{faithful} on $G$ (equivalently, $p \nmid |\ker\chi|$ after passing to
-$G/\ker\chi$).
+Two natural refined questions suggest themselves for further investigation.
+First, one may consider Conjecture~\ref{conj:2} restricted from
+\emph{perfect} groups to \emph{finite simple} groups (compare~\cite{Pel2017}
+and~\cite{PZ2016}). Second, in view of~\cite{DPS2021}, one may ask whether
+Conjecture~\ref{conj:1} holds when the irreducible $p$-constant character
+$\chi$ is required to be \emph{faithful} on $G$ (note that the weaker
+condition $p \nmid |\ker\chi|$ allows passing to the faithful quotient
+$G/\ker\chi$ while preserving both the Sylow $p$-subgroup isomorphism type and
+$p$-singularity of element images). We are not aware of a complete resolution
+of either refined question in the literature.
 
 \begin{thebibliography}{9}
 
