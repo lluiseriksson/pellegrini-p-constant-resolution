@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify LF SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install pytest mpmath matplotlib
+
+      - name: AST zero-float audit
+        run: python scripts/check_ast.py src/verify_pconstant.py
+
+      - name: Re-run exact verifier and check manifest
+        run: |
+          python src/verify_pconstant.py
+          git diff --exit-code certs/manifest.json
+
+      - name: High-precision mpmath 50-dps cross-check
+        run: python src/check_mpmath.py
+
+      - name: Run pytest with warnings as errors
+        run: pytest -W error -v
+
+      - name: Check TeX parity and formatting hygiene
+        run: python scripts/check_tex_parity.py
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4.36.0 Pure-Init library and run leanchecker
+        working-directory: lean
+        run: |
+          lake build
+          lake env leanchecker --fresh PellegriniPConstant
