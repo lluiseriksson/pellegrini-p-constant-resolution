@@ -141,7 +141,7 @@ construct infinite non-homocyclic families disproving the literal statement of
 Conjecture~\ref{conj:2}. All four theorems below are proved analytically and
 unconditionally from elementary group and ring theory (Sylow's theorems,
 Frattini's argument, the Schur-Zassenhaus theorem, Maschke's theorem,
-Clifford's theorem~\cite{Isa1976}, and Hensel's lemma).
+Clifford's theorem~\cite{Isa1976}, and Hensel's lemma, together with Dirichlet's theorem on primes in arithmetic progressions).
 
 \begin{theorem}[Characteristic $2$ and exact minimality]\label{thm:A}
 Let $H = \langle a, b \mid a^7 = b^9 = 1,\, bab^{-1} = a^4 \rangle \cong C_7 \rtimes C_9$,
@@ -414,7 +414,7 @@ degree $1$, $2$, or $3$: it has no root in $\F_2$ ($f_1(0) = f_1(1) = 1$); the
 unique irreducible quadratic $x^2 + x + 1$ satisfies $x^3 \equiv 1$ and hence
 $x^6 + x + 1 \equiv 1 + x + 1 = x \pmod{x^2 + x + 1}$ (nonzero); and the two
 irreducible cubics $x^3 + x + 1$ and $x^3 + x^2 + 1$ leave nonzero remainders
-$x^2 + x + 1$ and $x^2 + 1$, respectively (equivalently, their pairwise
+$x^2 + x$ and $x^2 + 1$, respectively (equivalently, their pairwise
 products $(x^3 + x + 1)^2 = x^6 + x^2 + 1$, $(x^3 + x^2 + 1)^2 = x^6 + x^4 + 1$,
 and $(x^3 + x + 1)(x^3 + x^2 + 1) = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1$ all
 differ from $f_1$). Thus $\F_{64} = \F_2[x]/(f_1(x))$ is a field. Encoding
@@ -813,8 +813,8 @@ order $7$, so $\zeta^3 \neq 1$), proving that $P$ is non-abelian. In our
 integer encoding ($\zeta = 24$, $\zeta^4 = 22$), this commutator equals
 $(0, 24 \oplus 22) = (0, 14)$.
 
-Furthermore, $(x, u)^2 = (0, x^5)$. Because $\gcd(5, 63) = 1$, $x^5 = 0$ if and
-only if $x = 0$; hence $P$ has $1$ identity element, $63$ involutions (namely
+Furthermore, $(x, u)^2 = (0, x^5)$. Because $\F_{64}$ is a field,
+$x^5 = 0$ if and only if $x = 0$; hence $P$ has $1$ identity element, $63$ involutions (namely
 $Z \setminus \{(0, 0)\}$), and $63 \cdot 64 = 4{,}032$ elements of order $4$.
 Thus $P$ has exponent $4$.
 
@@ -956,7 +956,7 @@ of $2I$ directly:
 \begin{enumerate}
 \item \emph{Relations and perfectness.} Direct quaternion multiplication gives
 $t^2 = \tfrac{1}{2}(-1 + i + j + k) = t - 1$, so $t^3 = t^2 - t = -1$;
-$u^2 = \tfrac{1}{2}((\phi^2 - (\phi-1)^2 - 1) + 2\phi(\phi-1)i + 2\phi j) = \phi u - 1$
+$u^2 = \tfrac{1}{4}((\phi^2 - (\phi-1)^2 - 1) + 2\phi(\phi-1)i + 2\phi j) = \phi u - 1$
 (using $\phi^2 = \phi + 1$ and $(\phi-1)^2 = 2 - \phi$), so
 $u^3 = (\phi^2 - 1)u - \phi = \phi u - \phi$,
 $u^4 = (\phi^2 - \phi)u - \phi = u - \phi$, and
@@ -970,26 +970,66 @@ $3\bar{t} = 2\bar{t} + 2\bar{u}$ we obtain $\bar{t} = 2\bar{u}$; substituting
 into $3\bar{t} = 5\bar{u}$ gives $6\bar{u} = 5\bar{u}$, so $\bar{u} = 0$ and
 $\bar{t} = 0$. Therefore $2I^{\mathrm{ab}} = 0$, proving that $2I$ is perfect.
 
-\item \emph{Size $120$, trace distribution, and $2I \cong \SL_2(5)$.} Let $S$
-be the set of $120$ elements of $\mathcal{I}$ consisting of the $24$ Hurwitz
-units $\{\pm 1, \pm i, \pm j, \pm k, \tfrac{1}{2}(\pm 1 \pm i \pm j \pm k)\}$
-and the $96$ even permutations of coordinates of
-$\tfrac{1}{2}(\pm \phi, \pm (\phi - 1), \pm 1, 0)$ (disjoint because no
-Hurwitz unit has a coefficient $\pm \tfrac{1}{2}\phi$; count:
-$8 + 16 + 12 \cdot 2^3 = 120$). Every element of $S$ has reduced norm $1$.
-Clearly $t, u \in S$. Under the ring homomorphism
-$\Phi_5 : \mathcal{I} \to M_2(\F_5)$ defined by $\phi = 3$, $a = 2$, $b = 0$,
-$2^{-1} = 3$ (checking $3^2 - 3 - 1 = 5 \equiv 0$ and $2^2 + 0^2 + 1 = 5 \equiv 0$),
-the generators map to
+\item \emph{Size $120$, trace distribution, and $2I \cong \SL_2(5)$.} Let
+$Q_8 = \{\pm 1, \pm i, \pm j, \pm k\} \subset \mathcal{I}^\times$ and
+$H_{24} = \{\pm 1, \pm i, \pm j, \pm k, \tfrac{1}{2}(\pm 1 \pm i \pm j \pm k)\}$
+be the $24$-element Hurwitz unit group. Note that $t \in H_{24}$ satisfies
+$tit^{-1} = j$, $tjt^{-1} = k$, $tkt^{-1} = i$, and $t^2 \notin Q_8$ has order
+$3$, so $H_{24} = \langle i, j, t \rangle$ is a subgroup of order
+$8 \cdot 3 = 24$. Direct multiplication verifies that $j = u^{-1}tu^2 \in \langle t, u \rangle$
+(since $u^{-1} = \bar{u} = \tfrac{1}{2}(\phi - (\phi-1)i - j)$ and
+$tu = \tfrac{1}{2}((\phi-1)i + \phi j + k)$), whence
+$k = tjt^{-1} \in \langle t, u \rangle$ and $i = tkt^{-1} \in \langle t, u \rangle$.
+Therefore $Q_8 \le H_{24} \le \langle t, u \rangle = 2I$.
+
+Define $S = \bigcup_{r=0}^4 H_{24} u^r \subseteq 2I$, which satisfies
+$|S| \le 5 \cdot |H_{24}| = 120$. Clearly $1 \in S$, and $S$ is closed under
+left multiplication by $H_{24}$ and under right multiplication by $u$ (since
+$u^5 = -1 \in H_{24}$). Moreover, $S$ is closed under right multiplication by
+$t$ because for every $h \in H_{24}$ and $0 \le r \le 4$ we have $h u^r t \in S$
+by the five explicit identities
+\begin{align*}
+u^0 t &= t\, u^0, &
+u^1 t &= \tfrac{1}{2}(1 - i - j - k)\, u^4, &
+u^2 t &= \tfrac{1}{2}(1 + i + j - k)\, u^2,\\
+u^3 t &= \tfrac{1}{2}(-1 + i + j - k)\, u^1, &
+u^4 t &= j\, u^3,
+\end{align*}
+each coefficient on the left belonging to $H_{24}$. Since $t^{-1} = -t^2 \in H_{24}$
+and $u^{-1} = -u^4$ (and every element of $S$ satisfies $q^{-1} \in S$ once $S$
+is closed under $t, u$ of finite order), $S$ is closed under right
+multiplication by $t^{\pm 1}$ and $u^{\pm 1}$. Therefore $2I = \langle t, u \rangle = S$,
+and in particular $|2I| \le 120$.
+
+Now consider the ring homomorphism $\Phi_5 : \mathcal{I} \to M_2(\F_5)$ defined
+by $\phi = 3$, $a = 2$, $b = 0$, $2^{-1} = 3$ (checking
+$3^2 - 3 - 1 = 5 \equiv 0$ and $2^2 + 0^2 + 1 = 5 \equiv 0$). Its image
+contains $\Phi_5(2I) \le \SL_2(\F_5)$, generated by
 \[
 \Phi_5(t) = \begin{pmatrix} 4 & 1 \\ 2 & 2 \end{pmatrix}, \qquad
-\Phi_5(u) = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix} \in \SL_2(\F_5).
+\Phi_5(u) = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix}.
 \]
-Furthermore, $2I = \langle t, u \rangle$ equals $S$ (order $120$, also checked
-by exhaustive closure in \texttt{src/verify\_pconstant.py}), and $\Phi_5$ maps
-$2I = S$ bijectively onto $\SL_2(\F_5)$ (since $|\SL_2(\F_5)| = 5(5^2 - 1) = 120$),
-establishing $2I \cong \SL_2(5)$. Notice that every $q = q_0 + q_1 i + q_2 j + q_3 k \in 2I$
-satisfies $N(q) = 1$, and $q$ partitions by order and reduced trace $2q_0$ as:
+In $\Phi_5(2I)$: the subgroup $\Phi_5(Q_8)$ has order $8$ (since
+$\Phi_5(i) = \mathrm{diag}(2, 3)$ and $\Phi_5(j) = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$
+satisfy $\Phi_5(i)^2 = \Phi_5(j)^2 = -I_2 \neq I_2$ and
+$\Phi_5(i)\Phi_5(j) = -\Phi_5(j)\Phi_5(i)$); the element $\Phi_5(t)^2$ has
+order $3$ (since $\tr(\Phi_5(t)) = 1$ and $\tr(\Phi_5(t)^2) = -1$); and
+$\Phi_5(u)^2$ has order $5$ (since $\Phi_5(u)^5 = -I_2$ and
+$\Phi_5(u)^2 \neq I_2$). By Lagrange's theorem, $8$, $3$, and $5$ all divide
+$|\Phi_5(2I)|$, so $120 = 8 \cdot 3 \cdot 5 \le |\Phi_5(2I)| \le |\SL_2(\F_5)| = 120$.
+Combined with $|2I| = |S| \le 120$, this yields
+\[
+120 = |\SL_2(\F_5)| = |\Phi_5(2I)| \le |2I| = |S| \le 120.
+\]
+Hence $|2I| = 120$, the five cosets $H_{24} u^r$ are pairwise disjoint, and
+$\Phi_5 : 2I \xrightarrow{\sim} \SL_2(\F_5)$ is an isomorphism.
+
+Every $q = q_0 + q_1 i + q_2 j + q_3 k \in 2I$ satisfies $N(q) = 1$, and $2I$
+partitions by order and reduced trace $2q_0$ directly across the five disjoint
+cosets $H_{24} u^r$ as follows (with $H_{24}$ giving orders $1, 2, 3, 4, 6$
+with counts $1, 1, 8, 6, 8$, and each of $H_{24} u^r$ for $r \in \{1, 2, 3, 4\}$
+contributing $3$ elements of order $3$, $6$ of order $4$, $6$ of order $5$,
+$3$ of order $6$, and $6$ of order $10$):
 \begin{center}
 \small
 \begin{tabular}{@{}lccccccc@{}}
@@ -1002,10 +1042,11 @@ Reduced trace $2q_0$ & $2$ & $-2$ & $-1$ & $0$ & $\phi - 1,\,-\phi$ & $1$ & $\ph
 \end{tabular}
 \end{center}
 (with each of the two listed traces for orders $5$ and $10$ occurring exactly
-$12$ times).
+$12$ times, verified exhaustively in \texttt{src/verify\_pconstant.py}).
 
 \item \emph{Irreducible character degrees.} Let $x(q) = 2q_0$ be the character
-of the natural $2$-dimensional complex representation of $2I \subset \mathbb{H}^\times \cong \mathrm{SU}(2)$
+of the natural $2$-dimensional complex representation of $2I$ inside the
+norm-one quaternion group $\mathbb{H}^1 = \{q \in \mathbb{H} : N(q) = 1\} \cong \mathrm{SU}(2)$
 (embedding $\phi \mapsto (1 + \sqrt{5})/2$), and let $x'(q)$ be its Galois
 conjugate ($\phi \mapsto (1 - \sqrt{5})/2$). Define the symmetric-power
 characters recursively by $S_0(x) = 1$, $S_1(x) = x$, and
@@ -1234,11 +1275,6 @@ of either refined question in the literature.
 S.~Dolfi, E.~Pacifici, and L.~Sanus,
 \emph{On groups having a $p$-constant character},
 Proc.\ Amer.\ Math.\ Soc.\ \textbf{149} (2021), no.~1, 107 to 120.
-
-\bibitem{Gor1968}
-D.~Gorenstein,
-\emph{Finite Groups},
-Harper and Row, New York, 1968.
 
 \bibitem{Isa1976}
 I.~M.~Isaacs,
